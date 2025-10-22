@@ -1,6 +1,9 @@
 from fastapi import FastAPI
-from utils import json_to_dict_list
 from typing import Optional
+import sys
+import os
+sys.path.append(os.path.dirname(os.path.dirname(__file__)))
+from utils import json_to_dict_list
 
 import os
 
