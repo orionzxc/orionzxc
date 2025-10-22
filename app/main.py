@@ -4,12 +4,8 @@ from typing import Optional
 
 import os
 
-
 script_dir = os.path.dirname(os.path.abspath(__file__))
-
-parent_dir = os.path.dirname(script_dir)
-
-path_to_json = os.path.join(parent_dir, 'students.json')
+path_to_json = os.path.join(script_dir, 'students.json')
 
 app = FastAPI()
 
