@@ -1,6 +1,6 @@
 fastapi[all]
 requests
-pip install -r req.txt
+pip install -r requirements.txt
 
 fastapi==0.104.1
 uvicorn==0.24.0

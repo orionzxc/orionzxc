@@ -5,7 +5,7 @@ meta:
     name: pip
     version: 3.12
 build:
-  requirementsPath: req.txt
+  requirementsPath: requirements.txt
 run:
   persistenceMount: /data
   containerPort: 8000
