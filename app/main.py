@@ -40,3 +40,12 @@ def get_all_students_course(course: int, major: Optional[str] = None, enrollment
         filtered_students = [student for student in filtered_students if student['enrollment_year'] == enrollment_year]
 
     return filtered_students
+
+@app.get("/health")
+def health_check():
+    return {"status": "healthy"}
+
+
+@app.get("/")
+def home_page():
+    return {"message": "API для студентов работает. а нет, не работает"}
