@@ -1,20 +1,31 @@
 from fastapi import FastAPI
+import json
+import os
 from typing import Optional
-import sys
-import os
-sys.path.append(os.path.dirname(os.path.dirname(__file__)))
-from utils import json_to_dict_list
-
-import os
-
-script_dir = os.path.dirname(os.path.abspath(__file__))
-path_to_json = os.path.join(script_dir, 'students.json')
 
 app = FastAPI()
 
+json_path = os.path.join(os.path.dirname(__file__), 'students.json')
+
+def json_to_dict_list(filename):
+    try:
+        with open(filename, 'r', encoding='utf-8') as file:
+            return json.load(file)
+    except Exception as e:
+        print(f"Ошибка загрузки файла: {e}")
+        return []
+
+@app.get("/")
+def home_page():
+    return {"message": "API для студентов работает!"}
+
+@app.get("/health")
+def health_check():
+    return {"status": "healthy"}
+
 @app.get("/students")
 def get_all_students(course: Optional[int] = None):
-    students = json_to_dict_list(path_to_json)
+    students = json_to_dict_list(json_path)
     if course is None:
         return students
     else:
@@ -24,13 +35,9 @@ def get_all_students(course: Optional[int] = None):
                 return_list.append(student)
         return return_list
 
-@app.get("/")
-def home_page():
-    return {"message": "удалите питон"}
-
 @app.get("/students/{course}")
-def get_all_students_course(course: int, major: Optional[str] = None, enrollment_year: Optional[int] = 2018):
-    students = json_to_dict_list(path_to_json)
+def get_all_students_course(course: int, major: Optional[str] = None, enrollment_year: Optional[int] = None):
+    students = json_to_dict_list(json_path)
     filtered_students = []
     for student in students:
         if student["course"] == course:
@@ -43,12 +50,3 @@ def get_all_students_course(course: int, major: Optional[str] = None, enrollment
         filtered_students = [student for student in filtered_students if student['enrollment_year'] == enrollment_year]
 
     return filtered_students
-
-@app.get("/health")
-def health_check():
-    return {"status": "healthy"}
-
-
-@app.get("/")
-def home_page():
-    return {"message": "API для студентов работает. а нет, не работает"}
