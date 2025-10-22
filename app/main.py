@@ -19,10 +19,6 @@ def json_to_dict_list(filename):
 def read_root():
     return {"message": "Student API is working!"}
 
-@app.get("/")
-def home_page():
-    return {"message": "API для студентов работает!"}
-
 @app.get("/health")
 def health_check():
     return {"status": "healthy"}
